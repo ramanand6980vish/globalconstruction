@@ -2,55 +2,32 @@ package com.globalconstruction.portal.auth.dto;
 
 public class LoginResponse {
 
-    private String userId;
-    private String username;
-    private String role;
-    private String message;
+    private String accessToken;
+    private String tokenType = "Bearer";
+    private long expiresIn;
+    private AuthUserResponse user;
 
     public LoginResponse() {
     }
 
     public LoginResponse(
-            String userId,
-            String username,
-            String role,
-            String message) {
-
-        this.userId = userId;
-        this.username = username;
-        this.role = role;
-        this.message = message;
+            String accessToken,
+            long expiresIn,
+            AuthUserResponse user) {
+        this.accessToken = accessToken;
+        this.expiresIn = expiresIn;
+        this.user = user;
     }
 
-    public String getUserId() {
-        return userId;
-    }
+    public String getAccessToken() { return accessToken; }
+    public void setAccessToken(String accessToken) { this.accessToken = accessToken; }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
+    public String getTokenType() { return tokenType; }
+    public void setTokenType(String tokenType) { this.tokenType = tokenType; }
 
-    public String getUsername() {
-        return username;
-    }
+    public long getExpiresIn() { return expiresIn; }
+    public void setExpiresIn(long expiresIn) { this.expiresIn = expiresIn; }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
+    public AuthUserResponse getUser() { return user; }
+    public void setUser(AuthUserResponse user) { this.user = user; }
 }

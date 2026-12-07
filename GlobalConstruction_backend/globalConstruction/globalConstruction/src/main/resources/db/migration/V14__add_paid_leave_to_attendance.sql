@@ -1,0 +1,2 @@
+ALTER TABLE attendance
+ADD COLUMN leave_paid BOOLEAN DEFAULT NULL;

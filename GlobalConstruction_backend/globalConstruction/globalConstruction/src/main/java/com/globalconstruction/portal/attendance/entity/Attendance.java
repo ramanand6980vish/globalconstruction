@@ -67,7 +67,10 @@ public class Attendance {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
-
+    
+    @Column(name = "leave_paid")
+    private Boolean leavePaid;
+    
     public Attendance() {
     }
 
@@ -197,5 +200,13 @@ public class Attendance {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+    
+    public Boolean getLeavePaid() {
+        return leavePaid;
+    }
+
+    public void setLeavePaid(Boolean leavePaid) {
+        this.leavePaid = leavePaid;
     }
 }

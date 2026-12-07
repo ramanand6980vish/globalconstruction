@@ -2,6 +2,8 @@ package com.globalconstruction.portal.employee.service;
 
 import java.util.List;
 
+import org.jspecify.annotations.Nullable;
+
 import com.globalconstruction.portal.employee.dto.EmployeeRequest;
 import com.globalconstruction.portal.employee.dto.EmployeeResponse;
 
@@ -18,4 +20,8 @@ public interface EmployeeService {
 
     // Delete an employee
     void delete(String employeeId);
+    
+    
+    EmployeeResponse getById(String employeeId);
+
 }

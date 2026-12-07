@@ -77,8 +77,11 @@ public class AttendanceController {
                     ));
         }
     }
-
-    // Mark or update attendance
+    
+    
+    
+    
+    
     @PutMapping("/mark")
     public ResponseEntity<?> markAttendance(
             @RequestBody AttendanceRequest request) {
@@ -104,4 +107,34 @@ public class AttendanceController {
                     ));
         }
     }
+    
+    
+    
+
+//    // Mark or update attendance
+//    @PutMapping("/mark")
+//    public ResponseEntity<?> markAttendance(
+//            @RequestBody AttendanceRequest request) {
+//
+//        try {
+//            AttendanceRosterDTO saved =
+//                    attendanceService.markAttendance(request);
+//
+//            return ResponseEntity.ok(saved);
+//
+//        } catch (IllegalArgumentException ex) {
+//            return ResponseEntity.badRequest()
+//                    .body(Map.of("message", ex.getMessage()));
+//
+//        } catch (Exception ex) {
+//            ex.printStackTrace();
+//
+//            return ResponseEntity.status(
+//                    HttpStatus.INTERNAL_SERVER_ERROR)
+//                    .body(Map.of(
+//                        "message",
+//                        "Unable to save attendance."
+//                    ));
+//        }
+//    }
 }

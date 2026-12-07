@@ -23,52 +23,55 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/employees")
-@CrossOrigin(origins = {
-	"https://global-construction-portal.vercel.app",
-	"https://localhost:5173"
-})
+@CrossOrigin(origins = { "https://global-construction-portal.vercel.app", "http://localhost:5173" })
 @RequiredArgsConstructor
 public class EmployeeController {
 
-    private final EmployeeService employeeService;
+	private final EmployeeService employeeService;
 
-    // Create employee
-    @PostMapping
-    public ResponseEntity<EmployeeResponse> create(
-            @RequestBody EmployeeRequest request) {
+	public EmployeeController(EmployeeService employeeService) {
+		super();
+		this.employeeService = employeeService;
+	}
 
-        EmployeeResponse response =
-                employeeService.create(request);
+	// Create employee
+	@PostMapping
+	public ResponseEntity<EmployeeResponse> create(@RequestBody EmployeeRequest request) {
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(response);
-    }
+		EmployeeResponse response = employeeService.create(request);
 
-    // Get all employees
-    @GetMapping
-    public ResponseEntity<List<EmployeeResponse>> getAll() {
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
+	}
 
-        return ResponseEntity.ok(
-                employeeService.getAll());
-    }
+	// Get all employees
+	@GetMapping
+	public ResponseEntity<List<EmployeeResponse>> getAll() {
 
-    // Update employee
-    @PutMapping("/{employeeId}")
-    public ResponseEntity<EmployeeResponse> update(
-            @PathVariable String employeeId,
-            @RequestBody EmployeeRequest request) {
-
-        return ResponseEntity.ok(
-                employeeService.update(employeeId, request));
-    }
-
-    // Delete employee
-    @DeleteMapping("/{employeeId}")
-    public ResponseEntity<Void> delete(
+		return ResponseEntity.ok(employeeService.getAll());
+	}
+	
+	 // Get one employee by employeeId
+    @GetMapping("/{employeeId}")
+    public ResponseEntity<EmployeeResponse> getById(
             @PathVariable String employeeId) {
 
-        employeeService.delete(employeeId);
-
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(employeeService.getById(employeeId));
     }
+
+	// Update employee
+	@PutMapping("/{employeeId}")
+	public ResponseEntity<EmployeeResponse> update(@PathVariable String employeeId,
+			@RequestBody EmployeeRequest request) {
+
+		return ResponseEntity.ok(employeeService.update(employeeId, request));
+	}
+
+	// Delete employee
+	@DeleteMapping("/{employeeId}")
+	public ResponseEntity<Void> delete(@PathVariable String employeeId) {
+
+		employeeService.delete(employeeId);
+
+		return ResponseEntity.noContent().build();
+	}
 }
