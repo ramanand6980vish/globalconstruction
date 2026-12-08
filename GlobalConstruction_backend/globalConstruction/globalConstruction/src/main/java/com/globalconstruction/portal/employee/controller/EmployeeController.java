@@ -29,10 +29,10 @@ public class EmployeeController {
 
 	private final EmployeeService employeeService;
 
-	public EmployeeController(EmployeeService employeeService) {
-		super();
-		this.employeeService = employeeService;
-	}
+	// public EmployeeController(EmployeeService employeeService) {
+	// 	super();
+	// 	this.employeeService = employeeService;
+	// }
 
 	// Create employee
 	@PostMapping
