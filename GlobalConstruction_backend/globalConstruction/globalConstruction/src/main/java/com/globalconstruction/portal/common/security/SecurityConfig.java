@@ -98,11 +98,12 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(
                 List.of(allowedOrigins.split(",")));
 
-        configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        // configuration.setAllowedMethods(
+        //         List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 
         configuration.setAllowedHeaders(
                configuration.setAllowedHeaders(List.of("*"));
+        
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
