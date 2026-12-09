@@ -1,5 +1,7 @@
+
 package com.globalconstruction.portal.common.security;
 
+import java.util.Arrays;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -32,6 +34,7 @@ public class SecurityConfig {
     public SecurityConfig(
             JwtAuthenticationFilter jwtFilter,
             CustomUserDetailsService userDetailsService) {
+
         this.jwtFilter = jwtFilter;
         this.userDetailsService = userDetailsService;
     }
@@ -43,6 +46,7 @@ public class SecurityConfig {
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
+
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
 
@@ -54,6 +58,7 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration) throws Exception {
+
         return configuration.getAuthenticationManager();
     }
 
@@ -62,21 +67,23 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .cors(cors ->
+                cors.configurationSource(corsConfigurationSource())
+            )
             .csrf(csrf -> csrf.disable())
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
             .authenticationProvider(authenticationProvider())
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers(
-                		"/",
+                    "/",
                     "/api/auth/login",
                     "/api/auth/refresh",
-                    "/api/contact"
+                    "/api/contact",
+                    "/error"
                 ).permitAll()
-
-                .requestMatchers("/error").permitAll()
 
                 .requestMatchers("/api/users/**").authenticated()
 
@@ -95,15 +102,35 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
+        // Allowed frontend origins
         configuration.setAllowedOrigins(
-                List.of(allowedOrigins.split(",")));
+            Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isEmpty())
+                .toList()
+        );
 
-        // configuration.setAllowedMethods(
-        //         List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        // Allowed HTTP methods
+        configuration.setAllowedMethods(
+            List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
+            )
+        );
 
-        configuration.setAllowedHeaders(
-               configuration.setAllowedHeaders(List.of("*"));
-        
+        // Allow request headers
+        configuration.setAllowedHeaders(List.of("*"));
+
+        // Allow frontend to read Authorization response header
+        configuration.setExposedHeaders(
+            List.of("Authorization")
+        );
+
+        // Allow credentials
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
